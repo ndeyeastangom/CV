@@ -1,27 +1,20 @@
-/* ═══════════════════════════════════════════════════════════════
-   style.css — CV Ndeye Asta Ngom
-   Design : Violet doux + rose chaud + crème | Outfit + Playfair
-   Toutes les fonctionnalités cahier des charges incluses
-   Aucun style en ligne | CSS externe uniquement
-═══════════════════════════════════════════════════════════════ */
 
-/* ══ 1. TOKENS DE DESIGN (variables CSS) ══ */
 :root {
-  /* Palette — thème clair */
+  /* Palette — theme clair */
   --primary:       #6c3fc5;      /* violet profond */
   --primary-light: #8b5cf6;      /* violet clair */
   --primary-glow:  rgba(108, 63, 197, 0.15);
   --accent:        #e84393;      /* rose vif accent */
   --accent-light:  rgba(232, 67, 147, 0.12);
 
-  --bg:            #f8f5ff;      /* fond page crème-violet */
+  --bg:            #f8f5ff;      /* fond page creme-violet */
   --bg-card:       #ffffff;      /* fond carte */
   --bg-header:     #1a0a3d;      /* header sombre */
   --bg-sidebar:    #f0eaff;      /* sidebar */
 
   --text-main:     #1e1040;      /* texte principal */
   --text-soft:     #5a5280;      /* texte secondaire */
-  --text-muted:    #9589b0;      /* texte atténué */
+  --text-muted:    #9589b0;      /* texte attenue */
   --text-on-dark:  #ffffff;
 
   --border:        #e2d9f3;
@@ -38,7 +31,7 @@
   --dur:           0.3s;
 }
 
-/* ══ Thème sombre ══ */
+/*  Theme sombre  */
 body.dark-mode {
   --primary:       #a07cf0;
   --primary-light: #c4a3ff;
@@ -62,7 +55,7 @@ body.dark-mode {
   --shadow-lg:     0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
-/* ══ 2. RESET MINIMAL ══ */
+/*  2. RESET MINIMAL  */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -74,7 +67,7 @@ html {
   font-size: 16px;
 }
 
-/* ══ 3. BASE BODY ══ */
+/*  3. BASE BODY  */
 body {
   font-family: 'Outfit', sans-serif;
   background-color: var(--bg);
@@ -95,7 +88,7 @@ img { max-width: 100%; display: block; }
 
 ul { list-style: none; }
 
-/* ══ 4. BOUTON RETOUR EN HAUT ══ */
+/*  4. BOUTON RETOUR EN HAUT  */
 #btn-top {
   position: fixed;
   bottom: 28px;
@@ -132,7 +125,7 @@ ul { list-style: none; }
   transform: translateY(-3px);
 }
 
-/* ══ 5. NAVBAR MOBILE (hamburger) ══ */
+/*  5. NAVBAR MOBILE (hamburger)  */
 #mobile-nav {
   display: none;
   position: sticky;
@@ -200,20 +193,20 @@ ul { list-style: none; }
 }
 .nav-links a i { width: 16px; text-align: center; color: var(--primary-light); }
 
-/* ══ 6. PAGE WRAPPER ══ */
+/*  6. PAGE WRAPPER  */
 .page-wrapper {
   max-width: 1000px;
   margin: 0 auto;
 }
 
-/* ══ 7. HEADER ══ */
+/*  7. HEADER  */
 #site-header {
   background: var(--bg-header);
   position: relative;
   overflow: hidden;
 }
 
-/* Décoration de fond géométrique */
+/* Decoration de fond geometrique */
 .header-bg {
   position: absolute;
   inset: 0;
@@ -279,7 +272,7 @@ ul { list-style: none; }
   50%       { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
 }
 
-/* Identité */
+/* Identite */
 .header-identity { flex: 1; }
 
 .header-eyebrow {
@@ -331,7 +324,7 @@ ul { list-style: none; }
 .header-contacts li a:hover { color: #fff; }
 .header-contacts li i { color: var(--primary-light); width: 14px; }
 
-/* Réseaux sociaux */
+/* Reseaux sociaux */
 .header-socials {
   display: flex;
   gap: 10px;
@@ -418,7 +411,7 @@ ul { list-style: none; }
 }
 .desktop-nav a i { font-size: 0.78rem; }
 
-/* ══ 8. MAIN CONTENT ══ */
+/*  8. MAIN CONTENT  */
 #main-content {
   padding: 48px 48px;
   display: flex;
@@ -428,7 +421,7 @@ ul { list-style: none; }
   transition: background var(--dur) var(--ease);
 }
 
-/* ══ 9. SECTIONS ══ */
+/*  9. SECTIONS  */
 .cv-section { scroll-margin-top: 80px; }
 
 /* En-têtes de section */
@@ -467,7 +460,7 @@ ul { list-style: none; }
   flex: 1;
 }
 
-/* Ligne décorative après le titre */
+/* Ligne decorative apres le titre */
 .section-header::after {
   content: '';
   flex: 1;
@@ -476,7 +469,7 @@ ul { list-style: none; }
   margin-left: 16px;
 }
 
-/* ══ 10. REVEAL AU SCROLL ══ */
+/*  10. REVEAL AU SCROLL  */
 .reveal-section {
   opacity: 0;
   transform: translateY(28px);
@@ -488,7 +481,7 @@ ul { list-style: none; }
   transform: translateY(0);
 }
 
-/* ══ 11. SECTION PROFIL / ABOUT ══ */
+/*  11. SECTION PROFIL / ABOUT  */
 .about-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -533,7 +526,7 @@ ul { list-style: none; }
 }
 .about-chips span i { font-size: 0.75rem; }
 
-/* ══ 12. BARRES DE COMPÉTENCES ══ */
+/*  12. BARRES DE COMPeTENCES  */
 .skills-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -596,7 +589,7 @@ ul { list-style: none; }
   box-shadow: 0 2px 8px rgba(108,63,197,0.3);
 }
 
-/* ══ 13. TIMELINE (expériences / formation) ══ */
+/*  13. TIMELINE (experiences / formation)  */
 .timeline {
   display: flex;
   flex-direction: column;
@@ -750,7 +743,7 @@ ul { list-style: none; }
   line-height: 1.7;
 }
 
-/* ══ 14. TAGS TECHNOLOGIQUES ══ */
+/*  14. TAGS TECHNOLOGIQUES  */
 .tech-tags {
   display: flex;
   flex-wrap: wrap;
@@ -779,7 +772,7 @@ ul { list-style: none; }
   transform: translateY(-2px);
 }
 
-/* ══ 15. PROJETS ══ */
+/*  15. PROJETS  */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -849,7 +842,7 @@ ul { list-style: none; }
   line-height: 1.7;
 }
 
-/* ══ 16. LANGUES ══ */
+/*  16. LANGUES  */
 .langs-grid {
   display: flex;
   flex-direction: column;
@@ -923,7 +916,7 @@ ul { list-style: none; }
   box-shadow: 0 2px 6px var(--primary-glow);
 }
 
-/* ══ 17. CENTRES D'INTÉRÊT ══ */
+/*  17. CENTRES D'INTeRÊT  */
 .interests-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -969,7 +962,7 @@ ul { list-style: none; }
   color: var(--text-soft);
 }
 
-/* ══ 18. FORMULAIRE DE CONTACT ══ */
+/*  18. FORMULAIRE DE CONTACT  */
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -1138,7 +1131,7 @@ ul { list-style: none; }
   transform: translateY(0);
 }
 
-/* ══ 19. FOOTER ══ */
+/*  19. FOOTER  */
 #site-footer {
   background: var(--bg-header);
   padding: 48px 48px 32px;
@@ -1197,7 +1190,7 @@ ul { list-style: none; }
 }
 .footer-heart { color: var(--accent); }
 
-/* ══ 20. RESPONSIVE — TABLETTE (≤ 900px) ══ */
+/*  20. RESPONSIVE — TABLETTE (≤ 900px)  */
 @media (max-width: 900px) {
 
   .header-content { padding: 32px 28px 24px; gap: 24px; }
@@ -1224,14 +1217,14 @@ ul { list-style: none; }
   #site-footer { padding: 36px 28px 24px; }
 }
 
-/* ══ 21. RESPONSIVE — MOBILE (≤ 640px) ══ */
+/*  21. RESPONSIVE — MOBILE (≤ 640px)  */
 @media (max-width: 640px) {
 
   /* Masquer la nav desktop, afficher la mobile */
   .desktop-nav { display: none; }
   #mobile-nav  { display: block; }
 
-  /* Header réduit en colonne */
+  /* Header reduit en colonne */
   .header-content {
     flex-direction: column;
     align-items: center;
@@ -1258,10 +1251,10 @@ ul { list-style: none; }
   /* Projets en 1 colonne */
   .projects-grid { grid-template-columns: 1fr; }
 
-  /* Centres d'intérêt 3 colonnes */
+  /* Centres d'interêt 3 colonnes */
   .interests-grid { grid-template-columns: repeat(3, 1fr); }
 
-  /* Timeline condensée */
+  /* Timeline condensee */
   .tl-item { grid-template-columns: 40px 1fr; gap: 0 14px; }
   .tl-dot  { width: 36px; height: 36px; font-size: 0.75rem; }
 
@@ -1272,7 +1265,7 @@ ul { list-style: none; }
   .contact-layout { padding: 20px 16px; }
 }
 
-/* ══ 22. RÉDUCTION DE MOUVEMENT (accessibilité) ══ */
+/*  22. ReDUCTION DE MOUVEMENT (accessibilite)  */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

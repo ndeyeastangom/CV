@@ -1,22 +1,8 @@
-/**
- * script.js — CV Ndeye Asta Ngom
- *
- * Fonctionnalités implémentées :
- *  1. Mode sombre / clair avec sauvegarde localStorage
- *  2. Menu hamburger mobile avec smooth scroll
- *  3. Animation des barres de compétences (IntersectionObserver)
- *  4. Révélation au scroll des sections (IntersectionObserver)
- *  5. Formulaire de contact avec validation JS côté client
- *  6. Bouton « Retour en haut »
- *  7. Navigation active au scroll (highlight du lien en cours)
- *  8. Effet ripple sur les cartes projet
- *  9. Tooltips sur les tags technologiques
- * 10. Animation d'entrée différée des sections
- */
 
-/* ═══════════════════════════════════════════════════════════
-   DONNÉES — Compétences avec icônes Font Awesome
-═══════════════════════════════════════════════════════════ */
+
+/* 
+   DONNeES — Competences avec icônes Font Awesome
+ */
 const COMPETENCES = [
   { nom: "HTML / CSS",       niveau: 80, icon: "fa-brands fa-html5" },
   { nom: "JavaScript",       niveau: 65, icon: "fa-brands fa-js" },
@@ -24,46 +10,46 @@ const COMPETENCES = [
   { nom: "Python",           niveau: 60, icon: "fa-brands fa-python" },
   { nom: "MySQL / SQLite",   niveau: 65, icon: "fa-solid fa-database" },
   { nom: "Linux",            niveau: 55, icon: "fa-brands fa-linux" },
-  { nom: "Merise / UML",     niveau: 60, icon: "fa-solid fa-diagram-project" },
+  { nom: "Merise ",     niveau: 60, icon: "fa-solid fa-diagram-project" },
   { nom: "Algorithmique",    niveau: 75, icon: "fa-solid fa-microchip" },
 ];
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    DICTIONNAIRE DES TOOLTIPS TECHNOLOGIQUES
-═══════════════════════════════════════════════════════════ */
+ */
 const TOOLTIPS_TECH = {
   "HTML":          "Langage de structure des pages web",
   "CSS":           "Feuilles de style — mise en forme et animation",
-  "JavaScript":    "Langage de script côté client (Vanilla JS)",
+  "JavaScript":    "Langage de script côte client (Vanilla JS)",
   "Python":        "Langage polyvalent, data science et web",
-  "Pandas":        "Bibliothèque Python d'analyse de données",
-  "SQLite":        "Base de données légère, sans serveur",
-  "MySQL":         "Système de gestion de base de données relationnelle",
-  "Google Colab":  "Environnement Python hébergé par Google",
-  "Merise":        "Méthode de modélisation de bases de données",
-  "Langage C":     "Langage bas niveau, proche du système",
-  "Comptabilité":  "Suivi et gestion des opérations financières",
-  "Gestion":       "Organisation et pilotage d'activités",
-  "Excel":         "Tableur Microsoft pour l'analyse de données",
+  "Pandas":        "Bibliotheque Python d'analyse de donnees",
+  "SQLite":        "Base de donnees legere, sans serveur",
+  "MySQL":         "Systeme de gestion de base de donnees relationnelle",
+  "Google Colab":  "Environnement Python heberge par Google",
+  "Merise":        "Methode de modelisation de bases de donnees",
+  "Langage C":     "Langage bas niveau, proche du systeme",
+  "Comptabilite":  "Suivi et gestion des operations financieres",
+  "Gestion":       "Organisation et pilotage d'activites",
+  "Excel":         "Tableur Microsoft pour l'analyse de donnees",
   "Caisse":        "Gestion des encaissements en point de vente",
-  "Pédagogie":     "Art de transmettre et adapter les connaissances",
+  "Pedagogie":     "Art de transmettre et adapter les connaissances",
   "Encadrement":   "Accompagnement et suivi d'apprenants",
   "Service client":"Relation, accueil et satisfaction du public",
-  "HTML5":         "Dernière version du langage de structure web",
-  "CSS3":          "Dernière version des feuilles de style en cascade",
-  "Vanilla JS":    "JavaScript pur, sans bibliothèque externe",
-  "Font Awesome":  "Bibliothèque d'icônes vectorielles",
+  "HTML5":         "Derniere version du langage de structure web",
+  "CSS3":          "Derniere version des feuilles de style en cascade",
+  "Vanilla JS":    "JavaScript pur, sans bibliotheque externe",
+  "Font Awesome":  "Bibliotheque d'icônes vectorielles",
 };
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    1. MODE SOMBRE / CLAIR — avec sauvegarde localStorage
-═══════════════════════════════════════════════════════════ */
+ */
 
 /**
- * Applique le thème enregistré ou le thème système au chargement.
+ * Applique le theme enregistre ou le theme systeme au chargement.
  */
 function initialiserTheme() {
-  /* Lecture de la préférence sauvegardée */
+  /* Lecture de la preference sauvegardee */
   const themeSauvegarde = localStorage.getItem("cv-theme");
 
   if (themeSauvegarde === "dark") {
@@ -71,7 +57,7 @@ function initialiserTheme() {
   } else if (themeSauvegarde === "light") {
     activerModeClair(false);
   } else {
-    /* Pas de préférence sauvegardée → respecter la préférence système */
+    /* Pas de preference sauvegardee → respecter la preference systeme */
     const prefereNoir = window.matchMedia("(prefers-color-scheme: dark)").matches;
     if (prefereNoir) activerModeSombre(false);
   }
@@ -79,7 +65,6 @@ function initialiserTheme() {
 
 /**
  * Active le mode sombre.
- * @param {boolean} avecTransition — ajoute la classe transition si vrai
  */
 function activerModeSombre(avecTransition) {
   if (avecTransition) document.body.classList.add("theme-transition");
@@ -92,7 +77,6 @@ function activerModeSombre(avecTransition) {
 
 /**
  * Active le mode clair.
- * @param {boolean} avecTransition
  */
 function activerModeClair(avecTransition) {
   if (avecTransition) document.body.classList.add("theme-transition");
@@ -104,8 +88,7 @@ function activerModeClair(avecTransition) {
 }
 
 /**
- * Met à jour l'icône et l'aria-label du bouton de thème.
- * @param {boolean} estSombre
+ * Met a jour l'icône et l'aria-label du bouton de theme.
  */
 function mettreAJourIconeTheme(estSombre) {
   const icone = document.getElementById("theme-icon");
@@ -124,7 +107,7 @@ function mettreAJourIconeTheme(estSombre) {
 }
 
 /**
- * Bascule entre les deux thèmes et sauvegarde le choix.
+ * Bascule entre les deux themes et sauvegarde le choix.
  */
 function basculerTheme() {
   const estActuellementSombre = document.body.classList.contains("dark-mode");
@@ -139,9 +122,9 @@ function basculerTheme() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    2. MENU HAMBURGER MOBILE
-═══════════════════════════════════════════════════════════ */
+ */
 
 /**
  * Initialise le menu hamburger : ouverture/fermeture et smooth scroll.
@@ -157,7 +140,7 @@ function initialiserMenuMobile() {
   hamburger.addEventListener("click", () => {
     const estOuvert = navLinks.classList.toggle("open");
 
-    /* Mise à jour de l'icône et de l'aria-expanded */
+    /* Mise a jour de l'icône et de l'aria-expanded */
     hamburger.setAttribute("aria-expanded", String(estOuvert));
     iconeHam.className = estOuvert ? "fa-solid fa-xmark" : "fa-solid fa-bars";
   });
@@ -191,14 +174,12 @@ function initialiserMenuMobile() {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
-   3. GÉNÉRATION DES BARRES DE COMPÉTENCES
-═══════════════════════════════════════════════════════════ */
+/* 
+   3. GeNeRATION DES BARRES DE COMPeTENCES
+ */
 
 /**
- * Crée un élément DOM pour une barre de compétence.
- * @param {Object} comp — { nom, niveau, icon }
- * @returns {HTMLElement}
+ * Cree un element DOM pour une barre de competence.
  */
 function creerBarreCompetence(comp) {
   const item = document.createElement("div");
@@ -222,7 +203,7 @@ function creerBarreCompetence(comp) {
   /* Fond de la barre + remplissage */
   const barFond = document.createElement("div");
   barFond.classList.add("skill-bar");
-  /* Accessibilité */
+  /* Accessibilite */
   barFond.setAttribute("role", "progressbar");
   barFond.setAttribute("aria-valuenow", String(comp.niveau));
   barFond.setAttribute("aria-valuemin", "0");
@@ -231,7 +212,7 @@ function creerBarreCompetence(comp) {
 
   const barFill = document.createElement("div");
   barFill.classList.add("skill-fill");
-  barFill.style.width = "0%"; /* Démarre à 0, animé par JS */
+  barFill.style.width = "0%"; /* Demarre a 0, anime par JS */
 
   barFond.appendChild(barFill);
 
@@ -249,7 +230,7 @@ function initialiserCompetences() {
   const conteneur = document.getElementById("skills-list");
   if (!conteneur) return;
 
-  /* Vider avant injection (évite les doublons) */
+  /* Vider avant injection (evite les doublons) */
   conteneur.innerHTML = "";
 
   COMPETENCES.forEach((comp) => {
@@ -257,9 +238,9 @@ function initialiserCompetences() {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    4. ANIMATION DES BARRES AU SCROLL (IntersectionObserver)
-═══════════════════════════════════════════════════════════ */
+ */
 
 /**
  * Lance l'animation de remplissage de toutes les barres avec effet cascade.
@@ -271,25 +252,25 @@ function animerBarres() {
     const barFond = fill.parentElement;
     const niveau  = barFond.getAttribute("aria-valuenow");
 
-    /* Délai progressif pour l'effet cascade */
+    /* Delai progressif pour l'effet cascade */
     setTimeout(() => {
       fill.style.width = `${niveau}%`;
     }, index * 120);
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
-   5. RÉVÉLATION AU SCROLL — IntersectionObserver
-═══════════════════════════════════════════════════════════ */
+/* 
+   5. ReVeLATION AU SCROLL — IntersectionObserver
+ */
 
 /**
- * Observe les sections .reveal-section et les rend visibles à l'entrée
- * dans le viewport. Déclenche aussi l'animation des barres.
+ * Observe les sections .reveal-section et les rend visibles a l'entree
+ * dans le viewport. Declenche aussi l'animation des barres.
  */
 function initRevealAuScroll() {
-  /* Vérification support de l'API */
+  /* Verification support de l'API */
   if (!("IntersectionObserver" in window)) {
-    /* Fallback : tout rendre visible immédiatement */
+    /* Fallback : tout rendre visible immediatement */
     document.querySelectorAll(".reveal-section").forEach((el) => {
       el.classList.add("visible");
     });
@@ -299,7 +280,7 @@ function initRevealAuScroll() {
 
   const optionsSection = {
     root:      null,
-    threshold: 0.1, /* Déclenche à 10% de visibilité */
+    threshold: 0.1, /* Declenche a 10% de visibilite */
   };
 
   const observerSection = new IntersectionObserver((entries) => {
@@ -315,7 +296,7 @@ function initRevealAuScroll() {
     observerSection.observe(section);
   });
 
-  /* Observer distinct pour les barres de compétences */
+  /* Observer distinct pour les barres de competences */
   const conteneurCompetences = document.getElementById("skills-list");
   if (conteneurCompetences) {
     const observerCompetences = new IntersectionObserver(
@@ -333,12 +314,12 @@ function initRevealAuScroll() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    6. BOUTON RETOUR EN HAUT
-═══════════════════════════════════════════════════════════ */
+ */
 
 /**
- * Affiche le bouton quand l'utilisateur a défilé de 300px,
+ * Affiche le bouton quand l'utilisateur a defile de 300px,
  * et le masque sinon.
  */
 function initialiserBoutonTop() {
@@ -364,9 +345,9 @@ function initialiserBoutonTop() {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
-   7. FORMULAIRE DE CONTACT — Validation côté client (JS pur)
-═══════════════════════════════════════════════════════════ */
+/* 
+   7. FORMULAIRE DE CONTACT — Validation côte client (JS pur)
+ */
 
 /**
  * Valide le formulaire de contact :
@@ -379,7 +360,7 @@ function validerFormulaire() {
   const email   = document.getElementById("contact-email");
   const message = document.getElementById("contact-message");
 
-  /* Réinitialiser les erreurs précédentes */
+  /* Reinitialiser les erreurs precedentes */
   reinitialiserErreurs([nom, email, message]);
 
   let estValide = true;
@@ -404,7 +385,7 @@ function validerFormulaire() {
     afficherErreurChamp(message, "error-message", "Le message est requis.");
     estValide = false;
   } else if (message.value.trim().length < 10) {
-    afficherErreurChamp(message, "error-message", "Le message doit contenir au moins 10 caractères.");
+    afficherErreurChamp(message, "error-message", "Le message doit contenir au moins 10 caracteres.");
     estValide = false;
   }
 
@@ -412,21 +393,17 @@ function validerFormulaire() {
 }
 
 /**
- * Vérifie le format d'une adresse e-mail via une expression régulière.
- * @param {string} email
- * @returns {boolean}
+ * Verifie le format d'une adresse e-mail via une expression reguliere.
  */
 function estEmailValide(email) {
-  /* Expression standard RFC 5322 simplifiée */
+  /* Expression standard RFC 5322 simplifiee */
   const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return regex.test(email);
 }
 
 /**
  * Marque un champ comme invalide et affiche un message d'erreur.
- * @param {HTMLElement} champ — l'input ou textarea
- * @param {string} idErreur   — l'id du span d'erreur
- * @param {string} message    — le texte d'erreur
+ 
  */
 function afficherErreurChamp(champ, idErreur, message) {
   champ.classList.add("invalid");
@@ -437,8 +414,7 @@ function afficherErreurChamp(champ, idErreur, message) {
 }
 
 /**
- * Réinitialise les styles et messages d'erreur des champs.
- * @param {HTMLElement[]} champs
+ * Reinitialise les styles et messages d'erreur des champs.
  */
 function reinitialiserErreurs(champs) {
   const idsErreurs = ["error-nom", "error-email", "error-message"];
@@ -453,7 +429,7 @@ function reinitialiserErreurs(champs) {
     if (el) el.textContent = "";
   });
 
-  /* Masquer le feedback général */
+  /* Masquer le feedback general */
   const feedback = document.getElementById("form-feedback");
   if (feedback) {
     feedback.className  = "form-feedback";
@@ -474,21 +450,21 @@ function initialiserFormulaire() {
     const feedback = document.getElementById("form-feedback");
 
     if (estValide) {
-      /* Simulation d'envoi réussi (pas de backend) */
+      /* Simulation d'envoi reussi (pas de backend) */
       if (feedback) {
         feedback.className   = "form-feedback success";
-        feedback.innerHTML   = '<i class="fa-solid fa-circle-check"></i> Message envoyé avec succès ! Je vous répondrai dans les meilleurs délais.';
+        feedback.innerHTML   = '<i class="fa-solid fa-circle-check"></i> Message envoye avec succes ! Je vous repondrai dans les meilleurs delais.';
       }
 
-      /* Réinitialiser les champs */
+      /* Reinitialiser les champs */
       document.getElementById("contact-nom").value     = "";
       document.getElementById("contact-email").value   = "";
       document.getElementById("contact-message").value = "";
 
-      /* Faire défiler vers le feedback */
+      /* Faire defiler vers le feedback */
       feedback.scrollIntoView({ behavior: "smooth", block: "center" });
 
-      /* Masquer le feedback après 6 secondes */
+      /* Masquer le feedback apres 6 secondes */
       setTimeout(() => {
         if (feedback) {
           feedback.className   = "form-feedback";
@@ -497,7 +473,7 @@ function initialiserFormulaire() {
       }, 6000);
 
     } else {
-      /* Afficher un message général d'erreur */
+      /* Afficher un message general d'erreur */
       if (feedback) {
         feedback.className   = "form-feedback error-msg";
         feedback.innerHTML   = '<i class="fa-solid fa-triangle-exclamation"></i> Veuillez corriger les erreurs ci-dessous.';
@@ -505,7 +481,7 @@ function initialiserFormulaire() {
     }
   });
 
-  /* Nettoyage de l'erreur en temps réel pendant la saisie */
+  /* Nettoyage de l'erreur en temps reel pendant la saisie */
   ["contact-nom", "contact-email", "contact-message"].forEach((id) => {
     const champ = document.getElementById(id);
     if (!champ) return;
@@ -515,7 +491,7 @@ function initialiserFormulaire() {
         champ.classList.remove("invalid");
         champ.removeAttribute("aria-invalid");
 
-        /* Nettoyer le message d'erreur associé */
+        /* Nettoyer le message d'erreur associe */
         const idErreur = `error-${id.replace("contact-", "")}`;
         const erreurEl = document.getElementById(idErreur);
         if (erreurEl) erreurEl.textContent = "";
@@ -524,12 +500,12 @@ function initialiserFormulaire() {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    8. NAVIGATION ACTIVE AU SCROLL (highlight des liens)
-═══════════════════════════════════════════════════════════ */
+ */
 
 /**
- * Met à jour les liens de navigation pour refléter la section visible.
+ * Met a jour les liens de navigation pour refleter la section visible.
  */
 function initialiserNavActive() {
   const sections = document.querySelectorAll(".cv-section[id]");
@@ -561,9 +537,9 @@ function initialiserNavActive() {
   sections.forEach((section) => observerNav.observe(section));
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    9. EFFET RIPPLE SUR LES CARTES PROJET
-═══════════════════════════════════════════════════════════ */
+ */
 
 /* Injection du keyframe ripple dans le <head> */
 (function injecterKeyframeRipple() {
@@ -577,9 +553,8 @@ function initialiserNavActive() {
 })();
 
 /**
- * Crée un cercle d'ondulation au point de clic dans la carte.
- * @param {MouseEvent} e
- * @param {HTMLElement} parent
+ * Cree un cercle d'ondulation au point de clic dans la carte.
+ 
  */
 function creerRipple(e, parent) {
   /* Supprimer l'ancienne ondulation si elle existe */
@@ -622,7 +597,7 @@ function initialiserCartesProjet() {
     /* Effet ripple au clic */
     carte.addEventListener("click", (e) => creerRipple(e, carte));
 
-    /* Accessibilité clavier */
+    /* Accessibilite clavier */
     carte.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -635,18 +610,18 @@ function initialiserCartesProjet() {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    10. TOOLTIPS SUR LES TAGS TECHNOLOGIQUES
-═══════════════════════════════════════════════════════════ */
+ */
 
 /**
- * Crée un seul tooltip réutilisable et l'attache aux tags .tech-tag.
+ * Cree un seul tooltip reutilisable et l'attache aux tags .tech-tag.
  */
 function initialiserTooltips() {
   const tags = document.querySelectorAll(".tech-tag");
   if (!tags.length) return;
 
-  /* Créer un seul élément tooltip */
+  /* Creer un seul element tooltip */
   const tooltip = document.createElement("div");
   tooltip.id = "tooltip-tech";
   Object.assign(tooltip.style, {
@@ -668,7 +643,7 @@ function initialiserTooltips() {
   });
   document.body.appendChild(tooltip);
 
-  /* Attacher les événements à chaque tag */
+  /* Attacher les evenements a chaque tag */
   tags.forEach((tag) => {
     const texte       = tag.textContent.trim();
     const description = TOOLTIPS_TECH[texte];
@@ -688,8 +663,7 @@ function initialiserTooltips() {
   });
 
   /**
-   * Positionne le tooltip près du curseur en évitant les bords de l'écran.
-   * @param {MouseEvent} e
+   * Positionne le tooltip pres du curseur en evitant les bords de l'ecran.
    */
   function positionnerTooltip(e) {
     const decalX = 14;
@@ -698,11 +672,11 @@ function initialiserTooltips() {
     let x = e.clientX + decalX;
     let y = e.clientY + decalY;
 
-    /* Correction si débordement à droite */
+    /* Correction si debordement a droite */
     if (x + 220 > window.innerWidth) {
       x = e.clientX - 220 - decalX;
     }
-    /* Correction si débordement en haut */
+    /* Correction si debordement en haut */
     if (y < 0) {
       y = e.clientY + 16;
     }
@@ -712,9 +686,9 @@ function initialiserTooltips() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* 
    11. SMOOTH SCROLL pour les liens de navigation desktop
-═══════════════════════════════════════════════════════════ */
+ */
 
 /**
  * Intercepte les clics sur les ancres internes et applique un smooth scroll.
@@ -735,16 +709,16 @@ function initialiserSmoothScrollDesktop() {
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
-   POINT D'ENTRÉE PRINCIPAL
-   Tout est initialisé une fois le DOM complètement chargé.
-═══════════════════════════════════════════════════════════ */
+/* 
+   POINT D'ENTReE PRINCIPAL
+   Tout est initialise une fois le DOM completement charge.
+ */
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* 1. Thème (en premier pour éviter un flash de contenu) */
+  /* 1. Theme (en premier pour eviter un flash de contenu) */
   initialiserTheme();
 
-  /* 2. Bouton toggle thème */
+  /* 2. Bouton toggle theme */
   const boutonTheme = document.getElementById("theme-toggle");
   if (boutonTheme) {
     boutonTheme.addEventListener("click", basculerTheme);
@@ -753,10 +727,10 @@ document.addEventListener("DOMContentLoaded", () => {
   /* 3. Menu hamburger mobile */
   initialiserMenuMobile();
 
-  /* 4. Générer les barres de compétences dans le DOM */
+  /* 4. Generer les barres de competences dans le DOM */
   initialiserCompetences();
 
-  /* 5. Révélations au scroll + animation barres */
+  /* 5. Revelations au scroll + animation barres */
   initRevealAuScroll();
 
   /* 6. Bouton retour en haut */
@@ -778,7 +752,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initialiserSmoothScrollDesktop();
 
   /*
-   * 12. Déclenchement initial des barres si la section est déjà visible
+   * 12. Declenchement initial des barres si la section est deja visible
    *     (pour les utilisateurs qui ne scrollent pas)
    */
   setTimeout(() => {

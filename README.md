@@ -61,8 +61,8 @@ mon-cv/
 
 ## Ouverture du projet
 
-1. Télécharger et décompresser l'archive `mon-cv.zip`
-2. Ouvrir le dossier `mon-cv/`
+1. Télécharger et décompresser l'archive `CV.zip`
+2. Ouvrir le dossier `CV/`
 3. Double-cliquer sur `index.html` pour l'ouvrir dans un navigateur
 
 > **Recommandé :** Utiliser un serveur local (ex: extension Live Server de VS Code) pour un rendu optimal des polices Google Fonts.
